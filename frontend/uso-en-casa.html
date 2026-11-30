@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DERMAKOR - Uso en Casa | Rutina Facial y Fotoprotección</title>
   <meta name="description" content="Tienda oficial y catálogo de dermocosmética médica Dermclar y Medical Skin 2026. Facturación electrónica formal, envíos cotizados y catálogo profesional." />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://dermakorbackendapi.vercel.app" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230056B3'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='18' font-weight='bold' fill='%23FFFFFF'%3ED%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="css/styles.min.css" />
 </head>
 <body data-pagina="casa">
   <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
@@ -36,8 +39,8 @@
             </button>
           </div>
 
-          <a href="carrito.html" class="boton-carrito" aria-label="Abrir carrito de compras" style="text-decoration: none;">
-            <span class="icono-bolsa">🛍️</span>
+          <a href="carrito.html" class="boton-carrito" style="text-decoration: none;">
+            <span class="icono-bolsa" aria-hidden="true">🛍️</span>
             <span>Carrito</span>
             <span class="contador-carrito" id="contador-items-nav">0</span>
           </a>
@@ -200,9 +203,9 @@
       </p>
 
       <!-- Tabs Login vs Registro -->
-      <div class="modal-auth-tabs">
-        <div id="tab-auth-login" class="tab-auth-btn activo" onclick="cambiarTabAuth('login')">Iniciar Sesión</div>
-        <div id="tab-auth-registro" class="tab-auth-btn" onclick="cambiarTabAuth('registro')">Crear Cuenta (Facturación)</div>
+      <div class="modal-auth-tabs" role="tablist" aria-label="Opciones de acceso">
+        <button type="button" id="tab-auth-login" class="tab-auth-btn activo" role="tab" aria-selected="true" onclick="cambiarTabAuth(\'login\')">Iniciar Sesión</button>
+        <button type="button" id="tab-auth-registro" class="tab-auth-btn" role="tab" aria-selected="false" onclick="cambiarTabAuth(\'registro\')">Crear Cuenta (Facturación)</button>
       </div>
 
       <!-- Formulario Login -->
@@ -353,7 +356,7 @@
        ===================================================================== -->
   <div id="toast-notificacion" class="toast-notificacion" role="status" aria-live="polite">
     <span id="toast-mensaje-texto">Producto añadido al carrito</span>
-    <span class="toast-btn-deshacer" onclick="deshacerUltimaAdicion()">Deshacer</span>
+    <button type="button" class="toast-btn-deshacer" onclick="deshacerUltimaAdicion()">Deshacer</button>
     <button type="button" style="color: #FFFFFF; font-weight: 700; font-size: 16px;" onclick="ocultarToastNotificacion()" aria-label="Cerrar aviso">×</button>
   </div>
 
@@ -416,7 +419,7 @@
   <script defer src="controllers/cart.controller.js"></script>
   <script defer src="controllers/admin.controller.js"></script>
   <script defer src="controllers/app.controller.js"></script>
-  <script defer src="js/productos.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/productos.min.js"></script>
+  <script defer src="js/app.min.js"></script>
 </body>
 </html>

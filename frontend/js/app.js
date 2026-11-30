@@ -599,11 +599,15 @@ function cambiarTabAuth(tipoTab) {
   if (tipoTab === "login") {
     tabLoginBtn.classList.add("activo");
     tabRegBtn.classList.remove("activo");
+    tabLoginBtn.setAttribute("aria-selected", "true");
+    tabRegBtn.setAttribute("aria-selected", "false");
     formLogin.style.display = "block";
     formReg.style.display = "none";
   } else {
     tabRegBtn.classList.add("activo");
     tabLoginBtn.classList.remove("activo");
+    tabRegBtn.setAttribute("aria-selected", "true");
+    tabLoginBtn.setAttribute("aria-selected", "false");
     formReg.style.display = "block";
     formLogin.style.display = "none";
   }
@@ -822,14 +826,26 @@ function cambiarVista(nombreVista, idNavActivo) {
 function configurarEventosNavegacion() {
   var botonBuscar = document.getElementById("btn-buscar");
   var inputBuscar = document.getElementById("input-busqueda-global");
+  var timerBusqueda = null;
   if (botonBuscar && inputBuscar) {
     botonBuscar.addEventListener("click", function () {
+      if (timerBusqueda) clearTimeout(timerBusqueda);
       ejecutarBusqueda(inputBuscar.value);
     });
     inputBuscar.addEventListener("keyup", function (evento) {
       if (evento.key === "Enter") {
+        if (timerBusqueda) clearTimeout(timerBusqueda);
         ejecutarBusqueda(inputBuscar.value);
       }
+    });
+    // Debounce de 250 ms para filtrar sin recalcular el DOM en cada tecla
+    inputBuscar.addEventListener("input", function () {
+      var pag = obtenerPaginaActual();
+      if (pag !== "catalogo" && pag !== "casa" && pag !== "profesional") return;
+      if (timerBusqueda) clearTimeout(timerBusqueda);
+      timerBusqueda = setTimeout(function () {
+        ejecutarBusquedaEnCatalogo(inputBuscar.value);
+      }, 250);
     });
   }
 }
@@ -1006,8 +1022,8 @@ function crearElementoTarjetaProducto(prod) {
     : '<div style="font-size: 11px; font-weight: 600; color: #15803D; margin-bottom: 6px;">✓ ' + stockProd + ' disponibles</div>';
 
   var btnComprarHtml = estaAgotado
-    ? '  <button type="button" class="boton-comprar-tarjeta" disabled style="opacity: 0.6; cursor: not-allowed; background: #94A3B8;" aria-label="' + prod.nombre + ' agotado">Agotado</button>'
-    : '  <button type="button" class="boton-comprar-tarjeta" aria-label="Añadir ' + prod.nombre + ' al carrito">Añadir al carrito</button>';
+    ? '  <button type="button" class="boton-comprar-tarjeta" disabled style="opacity: 0.75; cursor: not-allowed; background: #475569; color: #FFFFFF;" aria-label="Agotado: ' + prod.nombre + '">Agotado</button>'
+    : '  <button type="button" class="boton-comprar-tarjeta" aria-label="Añadir al carrito: ' + prod.nombre + '">Añadir al carrito</button>';
 
   var bloqueImagenHtml = "";
   if (prod.imagen && prod.imagen !== "") {
@@ -1016,7 +1032,7 @@ function crearElementoTarjetaProducto(prod) {
       construirHtmlImgResponsiva(
         prod.imagen,
         "Envase clínico de " + prod.nombre + " (" + prod.presentacion + ")",
-        { usarMini: true, sizes: "(max-width: 600px) 92vw, (max-width: 1024px) 45vw, 270px", width: 400, height: 300 }
+        { usarMini: true, sizes: "(max-width: 600px) 160px, 240px", width: 400, height: 300 }
       ) +
       '</div>';
   } else {
@@ -1041,7 +1057,7 @@ function crearElementoTarjetaProducto(prod) {
     '  <div class="tarjeta-producto-precio">' + precioTexto + ' <span>' + precioEtiqueta + '</span></div>' +
     badgeStockHtml +
     btnComprarHtml +
-    '  <a href="producto.html?id=' + encodeURIComponent(prod.id) + '" class="boton-ver-tarjeta" aria-label="Ver ficha técnica de ' + prod.nombre + '" style="display: block; text-decoration: none; text-align: center;">Ver detalle</a>' +
+    '  <a href="producto.html?id=' + encodeURIComponent(prod.id) + '" class="boton-ver-tarjeta" aria-label="Ver detalle de ' + prod.nombre + '" style="display: block; text-decoration: none; text-align: center;">Ver detalle</a>' +
     '</div>';
 
   var imgBox = tarjeta.querySelector(".tarjeta-producto-imagen");
@@ -2884,7 +2900,7 @@ function cargarSedesDesdeDB() {
       var card = document.createElement("div");
       card.className = "tarjeta-mapa-sitio";
       card.innerHTML =
-        '<h4>🏢 ' + s.nombre + '</h4>' +
+        '<h3>🏢 ' + s.nombre + '</h3>' +
         '<p style="font-size:13px;color:#475569;margin-bottom:4px;">' + s.direccion + '</p>' +
         '<div style="font-size:12px;color:#0056B3;font-weight:700;">📍 ' + s.ciudad + ' - Ecuador</div>';
       grid.appendChild(card);
