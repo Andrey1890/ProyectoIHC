@@ -935,7 +935,6 @@ function renderizarExosomasHome() {
       itemDiv.className = "tarjeta-exosoma-mini";
       itemDiv.setAttribute("tabindex", "0");
       itemDiv.setAttribute("role", "link");
-      itemDiv.setAttribute("aria-label", "Ver ficha de " + producto.nombre + " - " + producto.presentacion);
       itemDiv.innerHTML =
         construirHtmlImgResponsiva(
           producto.imagen,
