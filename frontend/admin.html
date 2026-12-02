@@ -569,8 +569,8 @@
       <h2 id="modal-auth-titulo" style="font-size: 22px; font-weight: 800; color: #0F172A; margin-bottom: 6px;">Acceso de Clientes y Facturación</h2>
       <p style="font-size: 13px; color: #475569; margin-bottom: 20px;">Inicia sesión o registra tu cuenta para confirmar compras y emitir facturas.</p>
       <div class="modal-auth-tabs" role="tablist" aria-label="Opciones de acceso">
-        <button type="button" id="tab-auth-login" class="tab-auth-btn activo" role="tab" aria-selected="true" onclick="cambiarTabAuth(\'login\')">Iniciar Sesión</button>
-        <button type="button" id="tab-auth-registro" class="tab-auth-btn" role="tab" aria-selected="false" onclick="cambiarTabAuth(\'registro\')">Crear Cuenta (Facturación)</button>
+        <button type="button" id="tab-auth-login" class="tab-auth-btn activo" role="tab" aria-selected="true" onclick="cambiarTabAuth('login')">Iniciar Sesión</button>
+        <button type="button" id="tab-auth-registro" class="tab-auth-btn" role="tab" aria-selected="false" onclick="cambiarTabAuth('registro')">Crear Cuenta (Facturación)</button>
       </div>
       <form id="form-auth-login" onsubmit="procesarLogin(event)">
         <div class="campo-grupo">
@@ -581,7 +581,7 @@
           <label class="campo-etiqueta" for="login-clave">Contraseña *</label>
           <input type="password" id="login-clave" class="campo-control" placeholder="••••••••" required />
         </div>
-        <button type="submit" class="boton-primario" style="width: 100%; margin-top: 10px;">Entrar a mi cuenta →</button>
+        <button type="submit" class="boton-primario" style="width: 100%; margin-top: 10px;">Entrar</button>
       </form>
       <form id="form-auth-registro" style="display: none;" onsubmit="procesarRegistro(event)">
         <div class="fila-formulario">
