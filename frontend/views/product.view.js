@@ -11,7 +11,8 @@
   }
 
   function renderResponsiveImg(imgUrl, altText) {
-    var cleanUrl = String(imgUrl || "images/01_exoface.webp").trim();
+    var raw = String(imgUrl || "assets/images/01_exoface.webp").trim();
+    var cleanUrl = /^images\//i.test(raw) ? "assets/" + raw : raw;
     var mini = /-400\.webp$/i.test(cleanUrl) || !/\.webp$/i.test(cleanUrl)
       ? cleanUrl
       : cleanUrl.slice(0, -5) + "-400.webp";

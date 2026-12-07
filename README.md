@@ -70,31 +70,41 @@ La raíz del repositorio mantiene únicamente el flujo CI/CD (`.github/workflows
 ```text
 ProyectoIHC/
 ├── .github/workflows/ci-cd.yml                        # Pipeline CI Backend + CD Frontend Pages
+├── docs/DOCUMENTACION_IMPLEMENTACION_RETO2_FULLSTACK_MVC.md
 ├── frontend/                                          # Desplegado en GitHub Pages
 ├── server/                                            # Desplegado en Vercel (Root Directory = server)
-├── README.md
-└── DOCUMENTACION_IMPLEMENTACION_RETO2_FULLSTACK_MVC.md
+└── README.md
 ```
 
 ### 2.1 Frontend MVC (`/frontend/`)
 ```text
 frontend/
-├── assets/                 # Estilos CSS, imágenes .webp y datos de respaldo JSON
+├── assets/                 # Fuente única de estilos CSS, JS, imágenes .webp y datos JSON
+│   ├── css/                # styles.css y styles.min.css
+│   ├── data/               # productos.json (respaldo local)
+│   ├── images/             # 182 imágenes .webp optimizadas sobre fondo blanco
+│   └── js/                 # app.js, app.min.js, productos.js, productos.min.js
 ├── controllers/            # Orquestación de eventos, flujo de compra y Panel Admin
 │   ├── admin.controller.js
 │   ├── app.controller.js
 │   ├── auth.controller.js
-│   └── cart.controller.js
+│   ├── cart.controller.js
+│   ├── entity.controller.js
+│   └── inventory.controller.js
 ├── models/                 # Consumo API (fetch + async/await + JWT) y estado del carrito
 │   ├── api.model.js
 │   ├── auth.model.js
 │   ├── cart.model.js
+│   ├── entity.model.js
+│   ├── inventory.model.js
 │   ├── order.model.js
 │   └── product.model.js
 ├── views/                  # Renderizado seguro DOM y alertas ARIA accesibles
 │   ├── admin.view.js
 │   ├── auth.view.js
 │   ├── cart.view.js
+│   ├── entity.view.js
+│   ├── inventory.view.js
 │   └── product.view.js
 ├── index.html              # Tienda principal semántica y accesible (WCAG 2.2 AA)
 └── admin.html              # Panel de Administración (rol admin) y Mis Pedidos (user/admin)
@@ -104,15 +114,18 @@ frontend/
 ```text
 server/
 ├── api/index.js            # Entrypoint Serverless para Vercel
-├── controllers/            # Controladores HTTP MVC (auth, productos, pedidos, 30 tablas)
-├── middleware/             # Puente hacia Chain of Responsibility (JWT, RBAC, bcrypt, CORS, Helmet)
-├── models/                 # Capa de acceso a datos estricta con Prisma ORM (0 SQL crudo)
 ├── prisma/
 │   ├── schema.prisma       # 30 modelos relacionales mapeados a Supabase PostgreSQL
 │   ├── migrations/         # DDL inicial 0001_init_reto2_mvc
 │   └── seed.js             # Semilla idempotente con admin y cliente usando bcrypt
-├── routes/                 # Endpoints REST públicos y protegidos por rol
-└── src/                    # Núcleo modular Express + Singleton + Factory + Repository
+└── src/
+    ├── config/             # Variables de entorno y Singletons (PostgreSQL / Supabase / Prisma)
+    ├── controllers/        # Controladores HTTP MVC (auth, productos, pedidos, 30 tablas)
+    ├── middlewares/        # Chain of Responsibility (JWT, RBAC, bcrypt, CORS, Helmet)
+    ├── models/             # Repositorios y modelos estrictos Prisma ORM (0 SQL crudo)
+    ├── routes/             # Endpoints REST públicos y protegidos por rol
+    ├── app.js              # Configuración Express + middlewares + rutas
+    └── server.js           # Servidor HTTP local
 ```
 
 ---
@@ -140,15 +153,12 @@ server/
 ### B. Servidor Backend (puerto `4050`)
 ```bash
 cd server
-npm test      # Ejecuta la suite completa (21/21 verificaciones y las 7 pruebas del Reto 2)
+npm test      # Verifica sintaxis del servidor Express y adaptador Vercel
 npm start     # Inicia API REST + servidor integrado en http://localhost:4050
 ```
 
-### C. Frontend MVC desacoplado (puerto `4051`)
-```bash
-cd server
-npm run start:client   # Sirve frontend/ en http://localhost:4051 consumiendo http://localhost:4050/api
-```
+### C. Frontend MVC desacoplado (`frontend/`)
+Servir la carpeta `frontend/` con cualquier servidor estático (`npx serve frontend` o `python -m http.server 4051 -d frontend`).
 
 ---
 

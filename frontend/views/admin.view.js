@@ -22,7 +22,8 @@
       var tr = document.createElement("tr");
       var safeId = p.id_producto_db || p.id || "";
       var displayCode = p.codigo || safeId;
-      var rawImg = String(p.imagen || "images/01_exoface-400.webp").trim();
+      var origImg = String(p.imagen || "assets/images/01_exoface-400.webp").trim();
+      var rawImg = /^images\//i.test(origImg) ? "assets/" + origImg : origImg;
       var thumbImg = /\.webp$/i.test(rawImg) && !/-400\.webp$/i.test(rawImg)
         ? rawImg.slice(0, -5) + "-400.webp"
         : rawImg;

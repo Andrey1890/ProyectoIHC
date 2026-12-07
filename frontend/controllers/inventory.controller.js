@@ -778,7 +778,7 @@
                 categoria: document.getElementById("quick-prod-categoria")?.value.trim() || "Cuidado facial",
                 precio: Number(document.getElementById("quick-prod-precio")?.value || 25),
                 stock: 0,
-                imagen: "images/01_exoface.webp"
+                imagen: "assets/images/01_exoface.webp"
               });
               var newIdProd = String(createdProd?.producto?.id_producto_db || "").trim();
               if (panelNewProd) panelNewProd.style.display = "none";

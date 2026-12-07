@@ -22,7 +22,8 @@
           document.getElementById("admin-prod-categoria").value = prod.categoria || "Cuidado facial";
           document.getElementById("admin-prod-precio").value = Number(prod.precio || 0);
           document.getElementById("admin-prod-stock").value = Number(prod.stock || 25);
-          var imgVal = prod.imagen || "images/01_exoface.webp";
+          var rawImgVal = prod.imagen || "assets/images/01_exoface.webp";
+          var imgVal = /^images\//i.test(rawImgVal) ? "assets/" + rawImgVal : rawImgVal;
           document.getElementById("admin-prod-imagen").value = imgVal;
           var prevImg = document.getElementById("admin-prod-img-preview");
           if (prevImg) {
@@ -198,7 +199,7 @@
     if (form) form.reset();
     var prevImg = document.getElementById("admin-prod-img-preview");
     if (prevImg) {
-      prevImg.src = "images/01_exoface-400.webp";
+      prevImg.src = "assets/images/01_exoface-400.webp";
       prevImg.alt = "Vista previa de fotografía del producto en edición";
     }
     var sub = document.getElementById("admin-prod-submit");
@@ -336,7 +337,7 @@
           categoria: document.getElementById("admin-prod-categoria").value.trim() || "Cuidado facial",
           precio: Number(document.getElementById("admin-prod-precio").value),
           stock: Number.parseInt(document.getElementById("admin-prod-stock").value || "25", 10),
-          imagen: document.getElementById("admin-prod-imagen").value.trim() || "images/01_exoface.webp"
+          imagen: document.getElementById("admin-prod-imagen").value.trim() || "assets/images/01_exoface.webp"
         };
         try {
           if (editingId) {
